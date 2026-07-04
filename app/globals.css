@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background: #FFF6F9;
+  color: #2B1428;
+}
+
+::selection {
+  background: #FFD9E6;
+  color: #A61E4D;
+}
+
+/* Etiqueta — elemento assinatura inspirado em etiqueta de roupa/perfume */
+.tag-card {
+  position: relative;
+  border-radius: 4px 18px 18px 4px;
+}
+.tag-card::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  background: #FFF6F9;
+  border: 1.5px solid #F3D9E4;
+  border-radius: 50%;
+  z-index: 2;
+}
+.tag-card::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #D6336C 0px,
+    #D6336C 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  opacity: 0.35;
+}
+
+.stitch-divider {
+  border-top: 1.5px dashed #F3D9E4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
